@@ -1,109 +1,118 @@
-# Free Gemini voices
+# Free AI voiceovers with Gemini and your coding agent
 
-Make expressive AI voices with your own free Google Gemini key, straight from your Windows terminal. Copy, paste, done. You don't have to write any code.
+Paste one prompt into your coding agent. It sets up Google's official voice tool, helps you pick a voice and saves your voiceover as a WAV file. You need a computer, a Google account and a coding agent.
 
-## Step 1: Get your free key
+## Use any coding agent
 
-1. Open [Google AI Studio](https://aistudio.google.com/apikey) and sign in with your Google account.
-2. Click **Create API key**, give it a name, and click **Create key**.
-3. Check that it says **Free tier**. Open the key and copy it.
+Any agent that can run commands on your computer should work. The video uses Claude Code.
 
-**Never show your key to anyone.** If it gets out, delete it on the same page and make a new one.
+| Agent | Get it from |
+| :--- | :--- |
+| Claude Code | https://claude.com/product/claude-code |
+| Codex | https://github.com/openai/codex |
+| Cursor | https://cursor.com |
+| Google Antigravity | https://antigravity.google |
+| OpenCode | https://opencode.ai |
+| Freebuff | https://freebuff.com |
+| DeepSeek Harness | https://github.com/deepseek-ai/deepseek-harness |
 
-## Step 2: Save the script
+The voices are free within Google's daily limit. Your coding agent may have its own price or limits.
 
-1. Open **PowerShell** from the Start menu.
-2. Copy this, paste it into PowerShell and press Enter. If Notepad asks to create a new file, click **Yes**.
+## 1. Paste the setup prompt
 
-   ```powershell
-   notepad voice.ps1
+Open your agent, start a new chat, paste this and press Enter.
+
+```text
+Help me make AI voiceovers on this computer with my own free Gemini key.
+Do the technical work yourself and give me one small step at a time.
+
+1. Make a folder called Voiceovers and work there. Check whether Google's official
+   gemini-api tool is installed. If not, ask me first, then install it from
+   https://github.com/google-gemini/gemini-api-cli
+
+2. Send me to https://aistudio.google.com/apikey to create a key on the Free tier.
+   Never turn on billing. Then tell me to open a new terminal window myself, run
+   "gemini-api auth login" and paste the key there.
+   Never ask for my key in this chat, and never read or show it.
+   Wait until I say "Done, it's on the Free tier".
+
+3. Check the login with "gemini-api whoami". Ask what language and what kind of voice
+   I want, search Google's voices with "gemini-api voices list" (its --help shows the
+   language and gender filters), and suggest three.
+
+4. Make one short test.wav with the voice I pick, using gemini-3.8-flash-tts.
+   Tell me where the file is and wait until I like it.
+
+5. Then ask for my script, or help me write one. Put the acting directions in --style
+   and only the spoken words in the text. Confirm the words with me before you make
+   audio, because free clips are limited each day. Save every take as a new file.
+```
+
+Keep the chat open. When the agent asks for a key, do step 2.
+
+## 2. Get your free key
+
+1. Open [Google AI Studio](https://aistudio.google.com/apikey) and sign in.
+2. Click **Create API key** and name it `Voiceovers`.
+3. Pick a project, or create one, and click **Create key**.
+4. Check that it says **Free tier**. If you only see paid options, stop there.
+5. Copy the key. Never show it to anyone or put it in a screenshot.
+
+## 3. Connect the key
+
+1. Open a new terminal window yourself and run:
+
+   ```text
+   gemini-api auth login
    ```
 
-3. Copy the script below, paste it into Notepad, and press **Ctrl + S**.
+2. Choose the API key option, paste your key and press Enter.
+3. Go back to your agent and say: `Done, it's on the Free tier.`
 
-```powershell
-$text  = "Hey! I am a Gemini voice, made right here in the terminal."
-$style = "excited, friendly"
-$voice = "Fenrir"
+**Paste the key only in that terminal, never in the chat.** The tool saves it on your computer, in the system's password store when there is one.
 
-$ErrorActionPreference = "Stop"
+## 4. Pick a voice and listen
 
-$key = [Net.NetworkCredential]::new('', (Read-Host "Paste your Gemini API key" -AsSecureString)).Password
+Tell the agent what you want, for example: `Find me an excited Indian male voice.` Pick one of its suggestions, then play `test.wav`.
 
-$body = @{
-  model = "gemini-3.8-flash-tts"
-  input = @(@{ type = "user_input"; content = @(@{ type = "text"; text = $text
-    annotations = @(@{ type = "speech_metadata"; style = $style }) }) })
-  response_format = @{ type = "audio" }
-  generation_config = @{ speech_config = @(@{ voice = $voice }) }
-} | ConvertTo-Json -Depth 9
+Not right? Say `make it calmer`, `make it a whisper` or `try a female voice`.
 
-$answer = Invoke-RestMethod "https://generativelanguage.googleapis.com/v1beta/interactions" -Method Post `
-  -Headers @{ "x-goog-api-key" = $key } -ContentType "application/json; charset=utf-8" `
-  -Body ([Text.Encoding]::UTF8.GetBytes($body))
+## 5. Write your script
 
-$audio = $answer.steps.content | Where-Object type -eq "audio" | Select-Object -Last 1
-[IO.File]::WriteAllBytes("$PWD\voice.wav", [Convert]::FromBase64String($audio.data))
-"Saved voice.wav"
+Only have a topic? Paste this into the same chat:
+
+```text
+Ask me for my topic, audience and language. Write a 20-second voiceover in everyday
+words: open with a question, explain one idea with an example, end on a line people
+remember. One sentence per line. Let me edit it before you make any audio.
 ```
 
-<details>
-<summary>Shortcut: download the script instead of pasting it</summary>
+Already have a script? Copy this example and swap in your own words:
 
-```powershell
-irm https://raw.githubusercontent.com/Ayushgautam78/gemini-voice/main/voice.ps1 -OutFile voice.ps1
+```text
+Use an excited Indian male voice. Start curious, pause after the question,
+then explain it like you're telling a friend. Save it as phone.wav.
+
+Why does your phone battery die faster in winter?
+Cold slows down the chemistry inside the battery.
+So it looks empty, even when there's charge left.
+Warm it up in your pocket, and some of it comes back!
 ```
 
-</details>
+You can add `<short pause>`, `<laugh>`, `<sigh>` or `<gasp>` between the words.
 
-## Step 3: Make your voice
+## 6. Save your voiceover
 
-Go back to PowerShell and run this:
+Check the words, then say: `Make the final WAV file and show me where it's saved.` Play it once and drop it into your video editor.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\voice.ps1
-```
+## If something fails
 
-It asks for your key. Paste it and press Enter. You will only see stars, because the key is hidden on purpose.
+- **`gemini-api` is not recognized:** close the terminal and open a new one.
+- **The key is refused:** copy it again from AI Studio. A brand-new key can need a minute.
+- **You hit a limit:** free clips are limited per minute and per day. Wait and try again.
 
-When it says `Saved voice.wav`, play your clip:
+On the free tier, Google may use what you send to improve its products, so don't send anything private.
 
-```powershell
-start voice.wav
-```
+## Credit
 
-## Make it yours
-
-Change the first three lines, save, and run the Step 3 command again.
-
-| Line | What it does | Try |
-| --- | --- | --- |
-| `$text` | What it says, in almost any language | `Psst... do you want to hear a secret?` |
-| `$style` | How it feels | `whispering, mysterious` or `sad, quiet` or `laughing, playful` |
-| `$voice` | Whose voice it is | `Puck`, `Kore`, `Zephyr`, `Sulafat`, `Algenib`, `en-in-podcaster-7` |
-
-You can also put `<laugh>`, `<sigh>`, `<gasp>` or `<short pause>` inside the text. [Google's speech guide](https://ai.google.dev/gemini-api/docs/speech-generation) lists more voices.
-
-Each run replaces `voice.wav`, so rename the clips you want to keep.
-
-## Use a coding agent
-
-Send this repository's link to your coding agent and ask it to set everything up. It will find its instructions in [AGENTS.md](AGENTS.md).
-
-**Don't share your API key with your agent.** Run the last command yourself and paste the key into your own terminal.
-
-## If something goes wrong
-
-| What you see | What to do |
-| --- | --- |
-| `429` or "Rate limit exceeded" | You have used up your free clips for now. We got 10 a day per model in December 2026. Wait, or change `gemini-3.8-flash-tts` to `gemini-3.8-flash-lite-tts`, which has its own allowance. |
-| `400`, `401` or `403` | The key is wrong or incomplete. Copy it again. |
-| "running scripts is disabled" | Use the full command from Step 3, including `-ExecutionPolicy Bypass`. It applies to that one run only. |
-| "The argument '.\voice.ps1' ... does not exist" | PowerShell is in a different folder from the script. Do steps 2 and 3 in the same window. |
-
-## Good to know
-
-- Your key goes only to Google. The script doesn't save it.
-- On the free tier, Google may use what you send to improve its products, so don't send anything private.
-- Prices, limits and terms can change. Check [Google's pricing page](https://ai.google.dev/gemini-api/docs/pricing) and terms before you use clips commercially.
-- This project isn't made by or connected to Google.
+The steps are inspired by [Rishabh's free voiceover guide](https://rishabh.click/resources/free-voiceover).
