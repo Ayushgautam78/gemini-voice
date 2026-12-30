@@ -2,10 +2,7 @@
 
 ![The host, a cartoon microphone wearing headphones](art/friendly.webp)
 
-Make expressive AI voices with your own free Google Gemini key. There are two ways to do it:
-
-- **On the website:** paste your key, type your words and press the button. Works on any device. **[Open the website](https://ayushgautam78.github.io/gemini-voice/)**
-- **In your terminal (Windows):** follow the steps below. You don't have to write any code.
+Make expressive AI voices with your own free Google Gemini key, straight from your Windows terminal. Copy, paste, done. You don't have to write any code.
 
 ## Step 1: Get your free key
 
@@ -85,7 +82,7 @@ Change the first three lines, save, and run the Step 3 command again.
 | `$style` | How it feels | `whispering, mysterious` or `sad, quiet` or `laughing, playful` |
 | `$voice` | Whose voice it is | `Puck`, `Kore`, `Zephyr`, `Sulafat`, `Algenib`, `en-in-podcaster-7` |
 
-You can also put `<laugh>`, `<sigh>`, `<gasp>` or `<short pause>` inside the text. The website lists more voices.
+You can also put `<laugh>`, `<sigh>`, `<gasp>` or `<short pause>` inside the text. [Google's speech guide](https://ai.google.dev/gemini-api/docs/speech-generation) lists more voices.
 
 Each run replaces `voice.wav`, so rename the clips you want to keep.
 
@@ -106,7 +103,7 @@ Send this repository's link to your coding agent and ask it to set everything up
 
 ## Good to know
 
-- Your key goes only to Google. The website has no server and doesn't save the key.
+- Your key goes only to Google. The script doesn't save it.
 - On the free tier, Google may use what you send to improve its products, so don't send anything private.
 - Prices, limits and terms can change. Check [Google's pricing page](https://ai.google.dev/gemini-api/docs/pricing) and terms before you use clips commercially.
 - This project isn't made by or connected to Google.

@@ -21,4 +21,4 @@ Your job is to set up this project so the person can make a voice file. They kee
 
 4. The clip is saved as `voice.wav` in the same folder. Each run replaces the last one.
 
-`voice.ps1` needs Windows. On a Mac or Linux, send the person to the website: https://ayushgautam78.github.io/gemini-voice/
+`voice.ps1` is written for Windows PowerShell. It has not been tested on a Mac or Linux, so say so if the person uses one.
