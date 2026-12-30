@@ -1,7 +1,5 @@
 # Free Gemini voices
 
-![The host, a cartoon microphone wearing headphones](art/friendly.webp)
-
 Make expressive AI voices with your own free Google Gemini key, straight from your Windows terminal. Copy, paste, done. You don't have to write any code.
 
 ## Step 1: Get your free key
