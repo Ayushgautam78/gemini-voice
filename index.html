@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Gemini voices</title>
+<meta name="description" content="Paste your own free Gemini API key, type your words, pick a voice and an emotion, and download the audio.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; media-src blob:; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="art/friendly.webp">
+<style>
+:root{color-scheme:light;--field:#ffd06b;--ink:#241320;--soft:#5d4a58;--paper:#fff;--line:#241320;--pop:#ff7d5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--ink);font:17px/1.5 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;transition:background .35s}
+main{min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,64px);max-width:1240px;margin:auto;padding:clamp(20px,4vw,56px) max(5vw,16px);align-items:center}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.04;margin:0 0 12px;font-weight:900;letter-spacing:-.02em}
+.host img{display:block;width:min(100%,380px);height:auto;margin:auto}
+.host p{max-width:44ch;margin:0;font-size:18px}
+form,.takes{background:var(--paper);border:4px solid var(--line);border-radius:28px;padding:clamp(18px,2.6vw,32px)}
+form{display:grid;gap:18px}
+label,legend{font-weight:800;display:block;margin-bottom:6px;padding:0}
+small{display:block;font-size:14.5px;color:var(--soft);margin-top:6px;font-weight:400}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:#fffaf0;border:3px solid var(--line);border-radius:14px;padding:11px 14px;min-height:50px}
+textarea{resize:vertical;min-height:120px;line-height:1.45}
+:focus-visible{outline:4px solid #3b6cff;outline-offset:2px}
+fieldset{border:0;margin:0;padding:0}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.moods label{margin:0;cursor:pointer}
+.moods input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.moods span{display:block;padding:9px 16px;border:3px solid var(--line);border-radius:99px;font-weight:700;background:#fff}
+.moods input:checked+span{background:var(--ink);color:#fff}
+.moods input:focus-visible+span{outline:4px solid #3b6cff;outline-offset:2px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+button{font:inherit;font-weight:900;font-size:20px;color:var(--ink);background:var(--pop);border:4px solid var(--line);border-radius:18px;padding:13px 20px;min-height:58px;cursor:pointer;box-shadow:0 6px 0 var(--line);transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+button:disabled{background:#e9dfe4;cursor:progress}
+#msg{margin:0;font-weight:700;min-height:1.5em;overflow-wrap:anywhere}
+#msg.bad{color:#b3261e}
+.takes{margin-top:18px}
+.takes h2{margin:0 0 10px;font-size:22px}
+.takes ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.takes p{margin:0 0 6px;overflow-wrap:anywhere}
+audio{width:100%;display:block}
+a{color:inherit;font-weight:700}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);align-items:start}.host{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:12px;align-items:center}.host img{order:2}.host p{font-size:16px}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="host">
+    <img id="face" src="art/friendly.webp" width="470" height="530" alt="A cartoon microphone character wearing headphones">
+    <div>
+      <h1>Free AI voices from Gemini</h1>
+      <p>Paste your own free key, type your words, and download the audio. Your key goes only from this page to Google. Nothing is saved. <a href="https://github.com/Ayushgautam78/gemini-voice">See the code and guide</a></p>
+    </div>
+  </section>
+  <section>
+    <form id="form">
+      <div>
+        <label for="key">Your Gemini API key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" required aria-describedby="keyhelp">
+        <small id="keyhelp">No key yet? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Create one free in Google AI Studio</a> and check it says Free tier. You will need to paste it again next time.</small>
+      </div>
+      <div>
+        <label for="text">What should it say?</label>
+        <textarea id="text" required aria-describedby="texthelp">Hey! I am a Gemini voice. &lt;laugh&gt; And I can read anything you type here.</textarea>
+        <small id="texthelp">Any language. Try &lt;laugh&gt;, &lt;sigh&gt;, &lt;gasp&gt; or &lt;short pause&gt; inside the text.</small>
+      </div>
+      <fieldset>
+        <legend>How should it sound?</legend>
+        <div class="moods" id="moods"></div>
+        <input id="style" aria-label="Describe the emotion in your own words" style="margin-top:10px" required>
+      </fieldset>
+      <div class="two">
+        <div><label for="voice">Voice</label><select id="voice"></select></div>
+        <div><label for="model">Quality</label><select id="model"><option value="gemini-3.8-flash-tts">Best</option><option value="gemini-3.8-flash-lite-tts">Lighter</option></select></div>
+      </div>
+      <button id="go">Make the voice</button>
+      <p id="msg" role="status"></p>
+    </form>
+    <div class="takes" id="takes" hidden><h2>Your clips</h2><ol id="list"></ol></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
