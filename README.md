@@ -41,7 +41,7 @@ Do the technical work yourself and give me one small step at a time.
    language and gender filters), and suggest three.
 
 4. Make one short test.wav with the voice I pick, using gemini-3.8-flash-tts.
-   Tell me where the file is and wait until I like it.
+   Show me the audio file in this chat so I can play it, and wait until I like it.
 
 5. Then ask for my script, or help me write one. Put the acting directions in --style
    and only the spoken words in the text. Confirm the words with me before you make
@@ -66,7 +66,7 @@ Keep the chat open. When the agent asks for a key, do step 2.
    gemini-api auth login
    ```
 
-2. Paste your key and press Enter. Nothing appears while you paste. That is normal.
+2. Paste your key and press Enter. Nothing appears while you paste. That is normal. If Ctrl+V does not paste, right-click, or use the Windows Terminal app.
 3. Go back to your agent and say: `Done, it's on the Free tier.`
 
 **Paste the key only in that terminal, never in the chat.** The tool saves it on your computer, in the system's password store when there is one.
