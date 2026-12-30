@@ -66,7 +66,7 @@ Keep the chat open. When the agent asks for a key, do step 2.
    gemini-api auth login
    ```
 
-2. Choose the API key option, paste your key and press Enter.
+2. Paste your key and press Enter. Nothing appears while you paste. That is normal.
 3. Go back to your agent and say: `Done, it's on the Free tier.`
 
 **Paste the key only in that terminal, never in the chat.** The tool saves it on your computer, in the system's password store when there is one.
