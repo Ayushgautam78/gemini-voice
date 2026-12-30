@@ -48,6 +48,8 @@ Do the technical work yourself and give me one small step at a time.
    audio, because free clips are limited each day. Save every take as a new file.
 ```
 
+![The setup prompt pasted into a new Claude Code chat](images/step-1-paste-prompt.png)
+
 Keep the chat open. When the agent asks for a key, do step 2.
 
 ## 2. Get your free key
@@ -57,6 +59,8 @@ Keep the chat open. When the agent asks for a key, do step 2.
 3. Pick a project, or create one, and click **Create key**.
 4. Check that it says **Free tier**. If you only see paid options, stop there.
 5. Copy the key. Never show it to anyone or put it in a screenshot.
+
+![Naming the key Voiceovers in Google AI Studio, with the project name blurred](images/step-2-create-key.png)
 
 ## 3. Connect the key
 
@@ -69,11 +73,15 @@ Keep the chat open. When the agent asks for a key, do step 2.
 2. Paste your key and press Enter. Nothing appears while you paste. That is normal. If Ctrl+V does not paste, right-click, or use the Windows Terminal app.
 3. Go back to your agent and say: `Done, it's on the Free tier.`
 
+![The terminal waiting at "Paste your API key:"](images/step-3-connect-key.png)
+
 **Paste the key only in that terminal, never in the chat.** The tool saves it on your computer, in the system's password store when there is one.
 
 ## 4. Pick a voice and listen
 
 Tell the agent what you want, for example: `Find me an excited Indian male voice.` Pick one of its suggestions, then play `test.wav`.
+
+![Claude Code suggesting three excited Indian male voices](images/step-4-pick-voice.png)
 
 Not right? Say `make it calmer`, `make it a whisper` or `try a female voice`.
 
@@ -101,9 +109,15 @@ Warm it up in your pocket, and some of it comes back!
 
 You can add `<short pause>`, `<laugh>`, `<sigh>` or `<gasp>` between the words.
 
+Each new take comes back as its own file you can play in the chat:
+
+![A whisper take playing in the chat](images/step-5-new-take.png)
+
 ## 6. Save your voiceover
 
 Check the words, then say: `Make the final WAV file and show me where it's saved.` Play it once and drop it into your video editor.
+
+![Two finished WAV files in the chat](images/step-6-saved-files.png)
 
 ## If something fails
 
