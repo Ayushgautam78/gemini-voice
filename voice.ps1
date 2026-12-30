@@ -2,6 +2,8 @@
 $style = "excited, friendly"
 $voice = "Fenrir"
 
+$ErrorActionPreference = "Stop"
+
 $key = [Net.NetworkCredential]::new('', (Read-Host "Paste your Gemini API key" -AsSecureString)).Password
 
 $body = @{
